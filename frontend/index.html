@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AMR Observatory · Research dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#explorer"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> AMR Observatory</a>
+      <nav class="nav" aria-label="Dashboard sections">
+        <a href="#explorer" data-page="explorer">Explorer</a>
+        <a href="#evaluation" data-page="evaluation">Evaluation</a>
+        <a href="#methods" data-page="methods">Methods &amp; downloads</a>
+      </nav>
+      <span class="edition">Research dashboard</span>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">WHO GLASS <span aria-hidden="true">/</span> Bloodstream surveillance</p>
+      <h1 id="title">Antimicrobial resistance forecasts</h1>
+      <p class="subtitle">Explore reported resistance, the saved 2024 benchmark, and how reporting gaps affect forecast reliability.</p>
+    </section>
+
+    <p id="load-state" role="status">Loading the archived study results…</p>
+    <div id="dashboard" hidden>
+      <div class="toolbar">
+        <label class="field">Indicator <select id="indicator"></select></label>
+        <label class="field" id="country-field">Country or area <select id="country"></select></label>
+        <button class="button secondary" id="download-series" type="button"><span aria-hidden="true">↓</span> Download series</button>
+      </div>
+
+      <section id="explorer" class="page" aria-label="Forecast explorer">
+        <div id="headline-metrics" class="metrics"></div>
+        <div class="explorer-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Country or area series</p>
+                <h2 id="chart-title">Reported resistance</h2>
+                <p id="chart-indicator" class="muted"></p>
+              </div>
+              <span class="status" id="chart-status"></span>
+            </div>
+            <div class="legend" aria-label="Chart legend">
+              <span><i class="legend-line"></i> Reported</span>
+              <span><i class="legend-point"></i> 2024 forecast</span>
+              <span><i class="legend-range"></i> Nominal 90% interval</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="trend" role="img" aria-label="Annual resistance and archived 2024 forecast" aria-describedby="chart-description"></canvas>
+            </div>
+            <p id="chart-description" class="chart-caption" aria-live="polite"></p>
+          </article>
+
+          <aside class="panel history-panel">
+            <div class="panel-head">
+              <div><p class="eyebrow">Historical coverage</p><h2>Reporting record</h2></div>
+              <span class="history-icon" aria-hidden="true">▦</span>
+            </div>
+            <p class="muted">Susceptibility tests and rates by year.</p>
+            <div id="reporting-table"></div>
+          </aside>
+        </div>
+        <aside class="callout" aria-label="Reporting gap limitation">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div><h3>Reporting gaps affect forecast reliability</h3><p id="gap-note"></p><a href="#evaluation">See the reporting-gap evaluation <span aria-hidden="true">→</span></a></div>
+        </aside>
+      </section>
+
+      <section id="evaluation" class="page" aria-label="Evaluation" hidden>
+        <article class="panel report-panel">
+          <p class="eyebrow">Archived GLASS evaluation</p><h2>2024 benchmark</h2>
+          <p class="muted" id="evaluation-cohort"></p>
+          <div id="benchmark-table"></div>
+        </article>
+        <article class="panel report-panel">
+          <p class="eyebrow">GLASS · 2022–2023</p><h2>Actual reporting gaps and recency</h2>
+          <p class="muted">Same point forecasts and target rows for both interval methods. The input age is measured from the latest reported year in the archive.</p>
+          <div id="gap-table"></div>
+        </article>
+        <article class="panel report-panel">
+          <p class="eyebrow">EARS-Net · Europe</p><h2>2025 cross-release check</h2>
+          <p class="muted">Matched EU/EEA countries. EARS-Net includes blood and cerebrospinal fluid isolates. National surveillance systems can overlap with GLASS.</p>
+          <div id="external-table"></div>
+        </article>
+        <article class="panel report-panel">
+          <p class="eyebrow">Legacy WHO GHO · 2023</p><h2>Model and regional benchmarks</h2>
+          <p class="muted">Matched outcomes from an exploratory holdout. Regional fits exclude the held-out region from training and penalty selection.</p>
+          <div id="comparison-table"></div>
+          <label class="field region-pick">Model for regional comparison <select id="regional-model"></select></label>
+          <div id="region-table"></div>
+        </article>
+      </section>
+
+      <section id="methods" class="page" aria-label="Methods and downloads" hidden>
+        <div class="methods-grid">
+          <article class="panel report-panel">
+            <p class="eyebrow">Scientific validation</p><h2>How to read the data</h2>
+            <dl class="methods-list">
+              <dt>Observed resistance</dt><dd>Crude percentage among interpretable susceptibility tests for the selected organism and antibiotic group. Case mix, surveillance sites and testing practices can affect the reported rate.</dd>
+              <dt>Missing reports</dt><dd>Blank annual values interrupt the trend. A reported zero remains a numeric value. The saved 2024 forecast requires a numeric target and four consecutive prior reports.</dd>
+              <dt>Forecast intervals</dt><dd>The saved benchmark interval targets 90% coverage of later reported rates. The evaluation shows observed coverage and sample size. Public release histories are incomplete, so the forecasts are retrospective.</dd>
+              <dt>Published evidence</dt><dd>The literature review covers surveillance definitions, time-series baselines, interval validity under shift, and published isolate-level benchmarking.</dd>
+            </dl>
+          </article>
+          <article class="panel report-panel">
+            <p class="eyebrow">Study artifacts</p><h2>Download reports</h2>
+            <div id="report-downloads" class="report-downloads"></div>
+          </article>
+        </div>
+        <article class="panel report-panel">
+          <p class="eyebrow">Source documentation</p><h2>Surveillance sources</h2>
+          <ul class="sources">
+            <li><a href="https://www.who.int/data/gho/indicator-metadata-registry/imr-details/5751">WHO SDG 3.d.2 indicator definitions</a></li>
+            <li><a href="https://www.who.int/news/item/30-11-2026-who-updates-the-global-dashboard-on-antimicrobial-resistance-and-use">WHO GLASS 2016–2024 release</a></li>
+            <li><a href="https://www.ecdc.europa.eu/en/publications-data/antimicrobial-resistance-eueea-ears-net-annual-epidemiological-report-2025">ECDC EARS-Net 2025 report and annex</a></li>
+          </ul>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">AMR Observatory <span>Aggregate surveillance research</span></footer>
+  <script defer src="app.js"></script>
+</body>
+</html>

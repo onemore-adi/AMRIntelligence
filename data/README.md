@@ -40,3 +40,9 @@ The adjacent `baseline_predictions.csv` contains one row per scored country, ind
 ## WHO GLASS xMart count snapshot
 
 On 12 December 2026, the public WHO xMart endpoint returned the 2016–2024 all-age blood results for the two organism–antibiotic combinations under review. The raw payload is at `raw/who-glass-xmart-sdg-3d2-2026-12-12/glass_sdg_cta.json`. It preserves the reporting year, country, percentage, resistant count, interpretable AST denominator, and relay commit and version fields. The [source audit](../reports/glass_release_audit.md) records the exact query, checksum and differences from legacy GHO. The forecasting reports use the original GHO snapshot for consistent comparisons.
+
+Run `python3 -m src.uncertainty.intervals` to write `observations.csv` and `forecast_intervals_2024.csv` under `processed/who-glass-xmart-sdg-3d2-2026-12-12/`. The normalized table preserves measured prevalence on a 0–1 scale and keeps the available integer counts, including the source's zero-test row with a blank prevalence. The prediction file uses percentages and includes the previous year's tested count for coverage diagnostics. [2024 interval evaluation](../reports/forecast_intervals.md).
+
+## 2025 EARS-Net external outcomes
+
+The ECDC country annex is saved at `raw/ecdc-ears-net-2025/countries.pdf`. The evaluator extracts the country percentages and tested counts for 2021–2025 from the invasive-isolate percentage tables. The extracted table includes the PDF page for each value. The 2025 percentages are external outcomes, and all forecast inputs and calibration data come from GLASS. The two sources have different specimen scopes and can share contributing surveillance systems. [ECDC release and annex](https://www.ecdc.europa.eu/en/publications-data/antimicrobial-resistance-eueea-ears-net-annual-epidemiological-report-2025).

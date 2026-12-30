@@ -14,3 +14,7 @@ The proposed table has one row per reporting geography, year and surveillance ca
 | `quality_flag` | string | Record count availability and any comparability issues found during scientific review. |
 
 Keep `ParentLocationCode` available for geographical grouping and `Date` as source update metadata. The reporting year and the source update date serve different purposes. Represent absent observations as missing.
+
+## Count-backed WHO GLASS xMart snapshot
+
+`tested` maps to `PERCENTAGEINTERPRETABLEAST` and `resistant` maps to `PERCENTAGERESISTANT`. The pipeline checks that the counts reproduce `PERCENTAGERESISTANCE` before storing the reported rate as a 0–1 proportion. A zero tested count paired with an absent rate is retained with the `zero_tested_no_rate` flag and blank prevalence. Absent entity-year records are left absent. The additional fields are the M49 geography code, the rate row's relay commit timestamp, and the rate row's relay version. These relay fields describe the source load and are distinct from the reporting year and public release date. [Count source and provenance](../reports/glass_release_audit.md).
